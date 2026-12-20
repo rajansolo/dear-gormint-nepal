@@ -10,12 +10,17 @@ struct RecordingView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: DearGormintLayout.sectionSpacing) {
                     recordingHeader
+                    if let alert = session.activeHotspotAlert {
+                        HotspotAlertBanner(alert: alert)
+                            .transition(.move(edge: .top).combined(with: .opacity))
+                    }
                     total
                     primaryMetrics
                     sensorHealth
                     recentImpacts
                 }
                 .padding(DearGormintLayout.screenInset)
+                .animation(.easeOut(duration: 0.25), value: session.activeHotspotAlert)
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 VStack(spacing: 8) {
@@ -110,6 +115,15 @@ struct RecordingView: View {
             .font(.plex(.caption))
             .foregroundStyle(.secondary)
 
+            if session.watchedHotspotCount > 0 {
+                Label(
+                    "Watching \(session.watchedHotspotCount) known pothole spot\(session.watchedHotspotCount == 1 ? "" : "s")",
+                    systemImage: "speaker.wave.2"
+                )
+                .font(.plex(.caption))
+                .foregroundStyle(.secondary)
+            }
+
             if session.isCalibrating {
                 Text("Stay still for 3 seconds. Idling is fine.")
                     .font(.plex(.caption))
@@ -154,5 +168,30 @@ struct RecordingView: View {
         case 70..<90, 110...130: .receiptMuted
         default: .red
         }
+    }
+}
+
+private struct HotspotAlertBanner: View {
+    let alert: HotspotProximityAlerter.Alert
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.plex(.title2, .bold))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(alert.severity == .catastrophic ? "Severe pothole ahead" : "Pothole ahead")
+                    .font(.plex(.headline, .bold))
+                Text("\(alert.roundedDistance) m · hit on \(alert.rideCount) ride\(alert.rideCount == 1 ? "" : "s")")
+                    .font(.plex(.subheadline))
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(.white)
+        .padding(DearGormintLayout.screenInset)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(alert.severity.tint, in: .rect(cornerRadius: DearGormintLayout.cardRadius))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.updatesFrequently)
     }
 }

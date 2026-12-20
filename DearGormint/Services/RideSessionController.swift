@@ -22,12 +22,17 @@ final class RideSessionController: ObservableObject {
     @Published private(set) var isCalibrating = false
     @Published private(set) var locationStatusText = "Location not started"
     @Published private(set) var errorMessage: String?
+    @Published private(set) var activeHotspotAlert: HotspotProximityAlerter.Alert?
+    @Published private(set) var watchedHotspotCount = 0
 
     private let store: RideStore
     private let processingQueue: DispatchQueue
     private let motionRecorder: MotionRecorder
     private let locationRecorder = LocationRecorder()
     private var processingContext: RideProcessingContext?
+    private var proximityAlerter: HotspotProximityAlerter?
+    private let voiceAlerter = HotspotVoiceAlerter()
+    private var alertDismissTask: Task<Void, Never>?
 
     init(store: RideStore) {
         self.store = store
@@ -53,6 +58,7 @@ final class RideSessionController: ObservableObject {
 
         state = .preparing
         resetLiveValues()
+        startHotspotWarnings()
 
         let rideID = UUID()
         let startedAt = Date()
@@ -76,6 +82,7 @@ final class RideSessionController: ObservableObject {
 
         let processingQueue = processingQueue
         locationRecorder.start { [weak self, context] location in
+            self?.checkHotspots(near: location)
             processingQueue.async {
                 let snapshot = context.ingest(location: location)
                 guard let snapshot else { return }
@@ -98,6 +105,7 @@ final class RideSessionController: ObservableObject {
             state = .recording
         } catch {
             locationRecorder.stop()
+            stopHotspotWarnings()
             context.cancel()
             processingContext = nil
             UIApplication.shared.isIdleTimerDisabled = false
@@ -111,6 +119,7 @@ final class RideSessionController: ObservableObject {
         state = .stopping
         motionRecorder.stop()
         locationRecorder.stop()
+        stopHotspotWarnings()
         UIApplication.shared.isIdleTimerDisabled = false
 
         let endedAt = Date()
@@ -130,6 +139,46 @@ final class RideSessionController: ObservableObject {
 
     func clearError() {
         errorMessage = nil
+    }
+
+    private func startHotspotWarnings() {
+        guard HotspotSettings.warningsEnabled else {
+            proximityAlerter = nil
+            watchedHotspotCount = 0
+            return
+        }
+        let alerter = HotspotProximityAlerter(hotspots: store.hotspots.filter(\.isWarnable))
+        proximityAlerter = alerter
+        watchedHotspotCount = alerter.watchedCount
+    }
+
+    private func stopHotspotWarnings() {
+        proximityAlerter = nil
+        alertDismissTask?.cancel()
+        alertDismissTask = nil
+        activeHotspotAlert = nil
+        voiceAlerter.stop()
+    }
+
+    private func checkHotspots(near location: CLLocation) {
+        guard var alerter = proximityAlerter else { return }
+        let alert = alerter.update(
+            coordinate: location.coordinate,
+            speedMetersPerSecond: location.speed >= 0 ? location.speed : nil,
+            course: location.course >= 0 ? location.course : nil,
+            horizontalAccuracy: location.horizontalAccuracy
+        )
+        proximityAlerter = alerter
+        guard let alert else { return }
+
+        activeHotspotAlert = alert
+        voiceAlerter.announce(alert)
+        alertDismissTask?.cancel()
+        alertDismissTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(8))
+            guard !Task.isCancelled else { return }
+            self?.activeHotspotAlert = nil
+        }
     }
 
     private func resetLiveValues() {

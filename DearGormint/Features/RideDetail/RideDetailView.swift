@@ -16,6 +16,9 @@ struct RideDetailView: View {
                 rideMap
                 breakdown
                 eventList
+                HelloSarkarSection(
+                    complaint: HelloSarkarComplaint(ride: ride, hotspots: store.hotspots)
+                )
                 exportSection
                 methodology
             }
@@ -54,7 +57,7 @@ struct RideDetailView: View {
             Text("Estimated from the bumps your phone recorded.")
                 .font(.plex(.footnote))
                 .foregroundStyle(.secondary)
-            Text("Report ID KTM/\(ride.startedAt.formatted(.dateTime.year()))/\(ride.id.uuidString.prefix(6).uppercased())")
+            Text("Report ID \(ride.reportID)")
                 .font(.plex(.caption))
                 .foregroundStyle(.secondary)
         }
@@ -191,7 +194,7 @@ struct RideDetailView: View {
     private var protestShareText: String {
         """
         Dear Gormint · Ride Summary
-        Report ID KTM/\(ride.startedAt.formatted(.dateTime.year()))/\(ride.id.uuidString.prefix(6).uppercased())
+        Report ID \(ride.reportID)
 
         \(DearGormintFormat.distance(ride.distanceMeters)) ridden · \(ride.events.count) sensor-detected road impacts
         Estimated impact cost: \(DearGormintFormat.rupees(ride.protestTotal))
@@ -214,7 +217,7 @@ struct RideDetailView: View {
         let coordinates = ride.route.map(\.coordinate) + ride.events.compactMap(\.coordinate)
         guard let first = coordinates.first else {
             return MKCoordinateRegion(
-                center: CLLocationCoordinate2D(latitude: 12.9716, longitude: 77.5946),
+                center: NepalDefaults.kathmandu,
                 span: MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
             )
         }

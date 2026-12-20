@@ -23,6 +23,8 @@ struct RootView: View {
         TabView {
             HomeView(store: store, session: session)
                 .tabItem { Label("Home", systemImage: "house") }
+            HotspotsView(store: store)
+                .tabItem { Label("Hotspots", systemImage: "mappin.and.ellipse") }
             HistoryView(store: store)
                 .tabItem { Label("History", systemImage: "clock.arrow.circlepath") }
         }

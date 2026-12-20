@@ -3,7 +3,11 @@ import Foundation
 
 @MainActor
 final class RideStore: ObservableObject {
-    @Published private(set) var rides: [RideSummary] = []
+    @Published private(set) var rides: [RideSummary] = [] {
+        didSet { hotspots = HotspotClusterer.hotspots(from: rides) }
+    }
+    /// Jolt locations merged across all rides. Recomputed whenever rides change.
+    @Published private(set) var hotspots: [PotholeHotspot] = []
     @Published private(set) var persistenceError: String?
 
     var totalClaimed: Int {

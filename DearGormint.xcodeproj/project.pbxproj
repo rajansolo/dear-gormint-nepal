@@ -22,6 +22,11 @@
 		B0000000000000000000000C /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000C /* HistoryView.swift */; };
 		B0000000000000000000000D /* RideDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000D /* RideDetailView.swift */; };
 		B0000000000000000000000E /* ImpactDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0000000000000000000000F /* ImpactDetectorTests.swift */; };
+		B00000000000000000000012 /* Hotspots.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015 /* Hotspots.swift */; };
+		B00000000000000000000013 /* HotspotVoiceAlerter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016 /* HotspotVoiceAlerter.swift */; };
+		B00000000000000000000014 /* HelloSarkarComplaint.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017 /* HelloSarkarComplaint.swift */; };
+		B00000000000000000000015 /* HotspotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000018 /* HotspotsView.swift */; };
+		B00000000000000000000016 /* HotspotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000019 /* HotspotTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,6 +58,11 @@
 		A0000000000000000000000F /* ImpactDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImpactDetectorTests.swift; sourceTree = "<group>"; };
 		A00000000000000000000010 /* DearGormint.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DearGormint.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A00000000000000000000011 /* DearGormintTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DearGormintTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A00000000000000000000015 /* Hotspots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Hotspots.swift; sourceTree = "<group>"; };
+		A00000000000000000000016 /* HotspotVoiceAlerter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotspotVoiceAlerter.swift; sourceTree = "<group>"; };
+		A00000000000000000000017 /* HelloSarkarComplaint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelloSarkarComplaint.swift; sourceTree = "<group>"; };
+		A00000000000000000000018 /* HotspotsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotspotsView.swift; sourceTree = "<group>"; };
+		A00000000000000000000019 /* HotspotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotspotTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,6 +127,7 @@
 			isa = PBXGroup;
 			children = (
 				A00000000000000000000003 /* ImpactDetector.swift */,
+				A00000000000000000000015 /* Hotspots.swift */,
 			);
 			path = Detection;
 			sourceTree = "<group>";
@@ -129,6 +140,7 @@
 				A00000000000000000000006 /* RideDataWriter.swift */,
 				A00000000000000000000007 /* RideStore.swift */,
 				A00000000000000000000008 /* RideSessionController.swift */,
+				A00000000000000000000016 /* HotspotVoiceAlerter.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -137,6 +149,7 @@
 			isa = PBXGroup;
 			children = (
 				G00000000000000000000008 /* Home */,
+				G0000000000000000000000F /* Hotspots */,
 				G00000000000000000000009 /* Recording */,
 				G0000000000000000000000D /* History */,
 				G0000000000000000000000E /* RideDetail */,
@@ -172,6 +185,7 @@
 			isa = PBXGroup;
 			children = (
 				A0000000000000000000000F /* ImpactDetectorTests.swift */,
+				A00000000000000000000019 /* HotspotTests.swift */,
 			);
 			path = DearGormintTests;
 			sourceTree = "<group>";
@@ -197,8 +211,17 @@
 			isa = PBXGroup;
 			children = (
 				A0000000000000000000000D /* RideDetailView.swift */,
+				A00000000000000000000017 /* HelloSarkarComplaint.swift */,
 			);
 			path = RideDetail;
+			sourceTree = "<group>";
+		};
+		G0000000000000000000000F /* Hotspots */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000018 /* HotspotsView.swift */,
+			);
+			path = Hotspots;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -313,6 +336,10 @@
 				B0000000000000000000000B /* RecordingView.swift in Sources */,
 				B0000000000000000000000C /* HistoryView.swift in Sources */,
 				B0000000000000000000000D /* RideDetailView.swift in Sources */,
+				B00000000000000000000012 /* Hotspots.swift in Sources */,
+				B00000000000000000000013 /* HotspotVoiceAlerter.swift in Sources */,
+				B00000000000000000000014 /* HelloSarkarComplaint.swift in Sources */,
+				B00000000000000000000015 /* HotspotsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -321,6 +348,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B0000000000000000000000E /* ImpactDetectorTests.swift in Sources */,
+				B00000000000000000000016 /* HotspotTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
