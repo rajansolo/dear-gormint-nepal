@@ -54,7 +54,7 @@ struct RideDetailView: View {
             Text("Estimated from the bumps your phone recorded.")
                 .font(.plex(.footnote))
                 .foregroundStyle(.secondary)
-            Text("Report ID BLR/\(ride.startedAt.formatted(.dateTime.year()))/\(ride.id.uuidString.prefix(6).uppercased())")
+            Text("Report ID KTM/\(ride.startedAt.formatted(.dateTime.year()))/\(ride.id.uuidString.prefix(6).uppercased())")
                 .font(.plex(.caption))
                 .foregroundStyle(.secondary)
         }
@@ -191,7 +191,7 @@ struct RideDetailView: View {
     private var protestShareText: String {
         """
         Dear Gormint · Ride Summary
-        Report ID BLR/\(ride.startedAt.formatted(.dateTime.year()))/\(ride.id.uuidString.prefix(6).uppercased())
+        Report ID KTM/\(ride.startedAt.formatted(.dateTime.year()))/\(ride.id.uuidString.prefix(6).uppercased())
 
         \(DearGormintFormat.distance(ride.distanceMeters)) ridden · \(ride.events.count) sensor-detected road impacts
         Estimated impact cost: \(DearGormintFormat.rupees(ride.protestTotal))

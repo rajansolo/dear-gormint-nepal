@@ -117,10 +117,10 @@ struct LiveRideSnapshot: Sendable {
 struct ProtestRateCard: Sendable {
     static let current = ProtestRateCard()
 
-    let minorAmount = 10
-    let majorAmount = 50
-    let catastrophicAmount = 200
-    let riderDiscomfortSurcharge = 250
+    let minorAmount = 16
+    let majorAmount = 80
+    let catastrophicAmount = 320
+    let riderDiscomfortSurcharge = 400
 
     func amount(for severity: ImpactSeverity) -> Int {
         switch severity {

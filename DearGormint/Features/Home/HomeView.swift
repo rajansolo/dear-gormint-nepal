@@ -28,7 +28,7 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Dear Gormint")
                     .font(.plex(.headline, .bold))
-                Text("Bengaluru")
+                Text("Kathmandu")
                     .font(.plex(.caption))
                     .foregroundStyle(Color.receiptMuted)
             }
@@ -36,7 +36,7 @@ struct HomeView: View {
                 Text("The bump bill")
                     .font(.plex(.largeTitle, .medium))
                     .accessibilityAddTraits(.isHeader)
-                Text("Bengaluru roads. My lower back says thanks.")
+                Text("Kathmandu roads. My lower back says dhanyabad.")
                     .font(.plex(.subheadline))
                     .foregroundStyle(Color.receiptMuted)
             }

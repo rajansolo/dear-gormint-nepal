@@ -62,7 +62,7 @@ final class ImpactDetectorTests: XCTestCase {
 
         XCTAssertEqual(
             ProtestRateCard.current.total(for: events),
-            10 + 50 + 200 + 250
+            16 + 80 + 320 + 400
         )
     }
 }

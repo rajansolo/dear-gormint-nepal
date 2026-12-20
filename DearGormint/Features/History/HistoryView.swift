@@ -64,7 +64,7 @@ struct HistoryView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Dear Gormint")
                     .font(.plex(.headline, .bold))
-                Text("Bengaluru")
+                Text("Kathmandu")
                     .font(.plex(.caption))
                     .foregroundStyle(Color.receiptMuted)
             }

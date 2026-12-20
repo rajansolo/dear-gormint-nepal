@@ -57,10 +57,12 @@ enum DearGormintFormat {
     static func rupees(_ amount: Int) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .currency
-        formatter.currencyCode = "INR"
+        // Nepali Rupee (NPR). en_IN gives the same lakh/crore digit grouping used in Nepal.
+        formatter.currencyCode = "NPR"
         formatter.locale = Locale(identifier: "en_IN")
+        formatter.currencySymbol = "Rs. "
         formatter.maximumFractionDigits = 0
-        return formatter.string(from: NSNumber(value: amount)) ?? "₹\(amount)"
+        return formatter.string(from: NSNumber(value: amount)) ?? "Rs. \(amount)"
     }
 
     static func distance(_ meters: Double) -> String {

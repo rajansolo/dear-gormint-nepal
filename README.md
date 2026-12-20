@@ -1,8 +1,10 @@
 # Dear Gormint
 
-I was frustrated with the bad roads in Bengaluru, so I built an app that bills the government for every pothole my bike hits.
+Frustrated with the bad roads in Kathmandu? This app bills the government for every pothole your bike hits.
 
-I call it `Dear Gormint`. I mount my phone on the bike, hit Start Ride, and it keeps track of the jolts. One ride from Sarjapur Road to Indiranagar was 12.4 km. It recorded 42 jolts and came up with a bill of ₹2,453.
+It's called `Dear Gormint`. Mount your phone on the bike, hit Start Ride, and it keeps track of the jolts — say, on a ride from Koteshwor to Thamel — and adds up a bill in Nepali Rupees (Rs.).
+
+This is the Nepal edition of the original Bengaluru app. Detection logic is unchanged; only the city, currency (INR → NPR) and rate card were changed.
 
 ## Data and privacy
 
